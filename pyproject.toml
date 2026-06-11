@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "art-authorized-recon-tool"
+version = "7.0.0"
+description = "ART V7 - Local-first authorized security auditor for CORS, routes, frontend config decoding, sites, ports, DNS, TLS, APIs and reports."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Pedro Ricardo / mikiukh", email = "pedwyz73@gmail.com" }]
+license = { text = "MIT-like educational license" }
+keywords = ["security", "recon", "cors", "defensive", "white-hat", "cli"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Environment :: Console",
+  "Topic :: Security",
+  "Intended Audience :: Developers"
+]
+dependencies = [
+  "typer>=0.12.0",
+  "rich>=13.7.0",
+  "requests>=2.31.0",
+  "beautifulsoup4>=4.12.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/mikiukh/art-authorized-recon-tool"
+Repository = "https://github.com/mikiukh/art-authorized-recon-tool"
+Issues = "https://github.com/mikiukh/art-authorized-recon-tool/issues"
+
+[project.scripts]
+art = "art.main:app"
+
+[tool.setuptools.packages.find]
+include = ["art*"]
+exclude = ["reports*", "tests*"]
+
+[tool.setuptools.package-data]
+art = ["data/*.txt"]
